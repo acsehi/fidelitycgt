@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidelity to CGT calculator – MSFT shares</title>
+<meta name="description" content="Convert Fidelity share exports into GBP trades for cgtcalculator.com, in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Fidelity to CGT calculator</h1>
+    <p class="lead">Converts your MSFT share history from Fidelity into sterling trades that
+      <a href="http://cgtcalculator.com/" target="_blank" rel="noopener">cgtcalculator.com</a> can read.
+      Your files stay on this device.</p>
+  </header>
+
+  <section aria-labelledby="export-heading">
+    <h2 id="export-heading">1. Export your shares from Fidelity</h2>
+    <ol>
+      <li>Log in and open <a href="https://netbenefitsww.fidelity.com/mybenefitsww/stockplans/navigation/PositionSummary#/" target="_blank" rel="noopener">your position summary</a>.</li>
+      <li>Select <b>View share details</b> for your MSFT shares.</li>
+      <li>Select <b>Asset currency</b>, so that amounts are in USD.</li>
+      <li>Export from both the <b>Current shares</b> and <b>Previously held shares</b> tabs.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="files-heading">
+    <h2 id="files-heading">2. Add both files</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept=".csv,text/csv" multiple>
+      <span><b>Choose files</b> or drop them here</span>
+    </label>
+    <ul class="files" id="file-list">
+      <li id="file-open"><span class="name">View open lots.csv</span> <span class="state">Not added</span></li>
+      <li id="file-closed"><span class="name">View closed lots.csv</span> <span class="state">Not added</span></li>
+    </ul>
+    <p id="files-state" class="hint" role="status"></p>
+    <div id="messages" role="alert"></div>
+  </section>
+
+  <section id="rates-needed" aria-labelledby="rates-heading" hidden>
+    <h2 id="rates-heading">Exchange rates needed</h2>
+    <p>No rate could be found for the dates below. Look up US dollars per £1 on
+      <a href="https://www.trade-tariff.service.gov.uk/exchange_rates" target="_blank" rel="noopener">HMRC’s exchange rates page</a>
+      and enter it here.</p>
+    <form id="rates-form">
+      <div id="rates-fields"></div>
+      <button type="submit">Use these rates</button>
+    </form>
+  </section>
+
+  <section id="result" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading">3. Calculate your gains</h2>
+    <p><span id="summary"></span> Load them into
+      <a href="http://cgtcalculator.com/" target="_blank" rel="noopener">cgtcalculator.com</a>
+      to get your gain for each tax year.</p>
+    <div class="actions">
+      <button type="button" id="download">Download cgt.tsv</button>
+      <button type="button" id="copy" class="secondary">Copy</button>
+      <span id="copy-state" role="status"></span>
+    </div>
+    <label for="output">Trades in GBP</label>
+    <textarea id="output" spellcheck="false" wrap="off" rows="12"></textarea>
+    <p class="hint">You can edit this before you copy or download it. To try out a sale you haven’t made,
+      copy a line that starts with S and change its date, quantity and price.</p>
+    <details>
+      <summary>Exchange rates used</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Period</th><th scope="col" class="num">USD per £1</th><th scope="col">Source</th></tr></thead>
+          <tbody id="rates-used"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Before you rely on the result</h2>
+    <p><b>ESPP shares:</b> their fair market value is used. This can overestimate your gain on them by up to 11%.
+      You can correct the price in the trades above, or accept that your real gain is lower.</p>
+    <p>This tool has been tested, but its owners accept no responsibility for any errors.
+      <a href="https://github.com/acsehi/fidelitycgt" target="_blank" rel="noopener">Source code</a></p>
+  </section>
+</main>
+<script src="js/hmrc-rates.js"></script>
+<script src="js/ecb-rates.js"></script>
+<script src="js/converter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
